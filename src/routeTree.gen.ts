@@ -10,33 +10,243 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as GovRouteImport } from './routes/gov'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAlertRouteImport } from './routes/app.alert'
+import { Route as AppBookingRouteImport } from './routes/app.booking'
+import { Route as AppCentresRouteImport } from './routes/app.centres'
+import { Route as AppCheckinRouteImport } from './routes/app.checkin'
+import { Route as AppJourneyRouteImport } from './routes/app.journey'
+import { Route as AppPaymentRouteImport } from './routes/app.payment'
+import { Route as AppPricesRouteImport } from './routes/app.prices'
+import { Route as AppProfileRouteImport } from './routes/app.profile'
+import { Route as AppQueueRouteImport } from './routes/app.queue'
+import { Route as AppRerouteRouteImport } from './routes/app.reroute'
+import { Route as AppStoreRouteImport } from './routes/app.store'
+import { Route as AppTokenRouteImport } from './routes/app.token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GovRoute = GovRouteImport.update({
+  id: '/gov',
+  path: '/gov',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAlertRoute = AppAlertRouteImport.update({
+  id: '/alert',
+  path: '/alert',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBookingRoute = AppBookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCentresRoute = AppCentresRouteImport.update({
+  id: '/centres',
+  path: '/centres',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCheckinRoute = AppCheckinRouteImport.update({
+  id: '/checkin',
+  path: '/checkin',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppJourneyRoute = AppJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPaymentRoute = AppPaymentRouteImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPricesRoute = AppPricesRouteImport.update({
+  id: '/prices',
+  path: '/prices',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQueueRoute = AppQueueRouteImport.update({
+  id: '/queue',
+  path: '/queue',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRerouteRoute = AppRerouteRouteImport.update({
+  id: '/reroute',
+  path: '/reroute',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppStoreRoute = AppStoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTokenRoute = AppTokenRouteImport.update({
+  id: '/token',
+  path: '/token',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/app': typeof AppRouteWithChildren
+  '/gov': typeof GovRoute
+  '/register': typeof RegisterRoute
+  '/app/alert': typeof AppAlertRoute
+  '/app/booking': typeof AppBookingRoute
+  '/app/centres': typeof AppCentresRoute
+  '/app/checkin': typeof AppCheckinRoute
+  '/app/journey': typeof AppJourneyRoute
+  '/app/payment': typeof AppPaymentRoute
+  '/app/prices': typeof AppPricesRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/queue': typeof AppQueueRoute
+  '/app/reroute': typeof AppRerouteRoute
+  '/app/store': typeof AppStoreRoute
+  '/app/token': typeof AppTokenRoute
+  '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/gov': typeof GovRoute
+  '/register': typeof RegisterRoute
+  '/app/alert': typeof AppAlertRoute
+  '/app/booking': typeof AppBookingRoute
+  '/app/centres': typeof AppCentresRoute
+  '/app/checkin': typeof AppCheckinRoute
+  '/app/journey': typeof AppJourneyRoute
+  '/app/payment': typeof AppPaymentRoute
+  '/app/prices': typeof AppPricesRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/queue': typeof AppQueueRoute
+  '/app/reroute': typeof AppRerouteRoute
+  '/app/store': typeof AppStoreRoute
+  '/app/token': typeof AppTokenRoute
+  '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/app': typeof AppRouteWithChildren
+  '/gov': typeof GovRoute
+  '/register': typeof RegisterRoute
+  '/app/alert': typeof AppAlertRoute
+  '/app/booking': typeof AppBookingRoute
+  '/app/centres': typeof AppCentresRoute
+  '/app/checkin': typeof AppCheckinRoute
+  '/app/journey': typeof AppJourneyRoute
+  '/app/payment': typeof AppPaymentRoute
+  '/app/prices': typeof AppPricesRoute
+  '/app/profile': typeof AppProfileRoute
+  '/app/queue': typeof AppQueueRoute
+  '/app/reroute': typeof AppRerouteRoute
+  '/app/store': typeof AppStoreRoute
+  '/app/token': typeof AppTokenRoute
+  '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/app'
+    | '/gov'
+    | '/register'
+    | '/app/alert'
+    | '/app/booking'
+    | '/app/centres'
+    | '/app/checkin'
+    | '/app/journey'
+    | '/app/payment'
+    | '/app/prices'
+    | '/app/profile'
+    | '/app/queue'
+    | '/app/reroute'
+    | '/app/store'
+    | '/app/token'
+    | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/gov'
+    | '/register'
+    | '/app/alert'
+    | '/app/booking'
+    | '/app/centres'
+    | '/app/checkin'
+    | '/app/journey'
+    | '/app/payment'
+    | '/app/prices'
+    | '/app/profile'
+    | '/app/queue'
+    | '/app/reroute'
+    | '/app/store'
+    | '/app/token'
+    | '/app'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/app'
+    | '/gov'
+    | '/register'
+    | '/app/alert'
+    | '/app/booking'
+    | '/app/centres'
+    | '/app/checkin'
+    | '/app/journey'
+    | '/app/payment'
+    | '/app/prices'
+    | '/app/profile'
+    | '/app/queue'
+    | '/app/reroute'
+    | '/app/store'
+    | '/app/token'
+    | '/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AppRoute: typeof AppRouteWithChildren
+  GovRoute: typeof GovRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +258,168 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gov': {
+      id: '/gov'
+      path: '/gov'
+      fullPath: '/gov'
+      preLoaderRoute: typeof GovRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/alert': {
+      id: '/app/alert'
+      path: '/alert'
+      fullPath: '/app/alert'
+      preLoaderRoute: typeof AppAlertRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/booking': {
+      id: '/app/booking'
+      path: '/booking'
+      fullPath: '/app/booking'
+      preLoaderRoute: typeof AppBookingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/centres': {
+      id: '/app/centres'
+      path: '/centres'
+      fullPath: '/app/centres'
+      preLoaderRoute: typeof AppCentresRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/checkin': {
+      id: '/app/checkin'
+      path: '/checkin'
+      fullPath: '/app/checkin'
+      preLoaderRoute: typeof AppCheckinRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/journey': {
+      id: '/app/journey'
+      path: '/journey'
+      fullPath: '/app/journey'
+      preLoaderRoute: typeof AppJourneyRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/payment': {
+      id: '/app/payment'
+      path: '/payment'
+      fullPath: '/app/payment'
+      preLoaderRoute: typeof AppPaymentRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/prices': {
+      id: '/app/prices'
+      path: '/prices'
+      fullPath: '/app/prices'
+      preLoaderRoute: typeof AppPricesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/profile': {
+      id: '/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/queue': {
+      id: '/app/queue'
+      path: '/queue'
+      fullPath: '/app/queue'
+      preLoaderRoute: typeof AppQueueRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/reroute': {
+      id: '/app/reroute'
+      path: '/reroute'
+      fullPath: '/app/reroute'
+      preLoaderRoute: typeof AppRerouteRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/store': {
+      id: '/app/store'
+      path: '/store'
+      fullPath: '/app/store'
+      preLoaderRoute: typeof AppStoreRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/token': {
+      id: '/app/token'
+      path: '/token'
+      fullPath: '/app/token'
+      preLoaderRoute: typeof AppTokenRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAlertRoute: typeof AppAlertRoute
+  AppBookingRoute: typeof AppBookingRoute
+  AppCentresRoute: typeof AppCentresRoute
+  AppCheckinRoute: typeof AppCheckinRoute
+  AppJourneyRoute: typeof AppJourneyRoute
+  AppPaymentRoute: typeof AppPaymentRoute
+  AppPricesRoute: typeof AppPricesRoute
+  AppProfileRoute: typeof AppProfileRoute
+  AppQueueRoute: typeof AppQueueRoute
+  AppRerouteRoute: typeof AppRerouteRoute
+  AppStoreRoute: typeof AppStoreRoute
+  AppTokenRoute: typeof AppTokenRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAlertRoute: AppAlertRoute,
+  AppBookingRoute: AppBookingRoute,
+  AppCentresRoute: AppCentresRoute,
+  AppCheckinRoute: AppCheckinRoute,
+  AppJourneyRoute: AppJourneyRoute,
+  AppPaymentRoute: AppPaymentRoute,
+  AppPricesRoute: AppPricesRoute,
+  AppProfileRoute: AppProfileRoute,
+  AppQueueRoute: AppQueueRoute,
+  AppRerouteRoute: AppRerouteRoute,
+  AppStoreRoute: AppStoreRoute,
+  AppTokenRoute: AppTokenRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AppRoute: AppRouteWithChildren,
+  GovRoute: GovRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
