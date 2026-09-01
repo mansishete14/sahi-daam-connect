@@ -1,0 +1,17 @@
+{
+  "name": "SAHI DAAM — Har Fasal, Sahi Daam",
+  "short_name": "SAHI DAAM",
+  "description": "AI-powered smart agricultural procurement: slots, live queue, crop prices, procurement progress and payments for Indian farmers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf9f2",
+  "theme_color": "#5aa469",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
