@@ -16,6 +16,8 @@ import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAlertRouteImport } from './routes/app.alert'
 import { Route as AppBookingRouteImport } from './routes/app.booking'
 import { Route as AppCheckinRouteImport } from './routes/app.checkin'
+import { Route as AppJourneyRouteImport } from './routes/app.journey'
+import { Route as AppPaymentRouteImport } from './routes/app.payment'
 import { Route as AppPricesRouteImport } from './routes/app.prices'
 import { Route as AppQueueRouteImport } from './routes/app.queue'
 import { Route as AppTokenRouteImport } from './routes/app.token'
@@ -55,6 +57,16 @@ const AppCheckinRoute = AppCheckinRouteImport.update({
   path: '/checkin',
   getParentRoute: () => AppRoute,
 } as any)
+const AppJourneyRoute = AppJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPaymentRoute = AppPaymentRouteImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPricesRoute = AppPricesRouteImport.update({
   id: '/prices',
   path: '/prices',
@@ -78,6 +90,8 @@ export interface FileRoutesByFullPath {
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
   '/app/checkin': typeof AppCheckinRoute
+  '/app/journey': typeof AppJourneyRoute
+  '/app/payment': typeof AppPaymentRoute
   '/app/prices': typeof AppPricesRoute
   '/app/queue': typeof AppQueueRoute
   '/app/token': typeof AppTokenRoute
@@ -89,6 +103,8 @@ export interface FileRoutesByTo {
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
   '/app/checkin': typeof AppCheckinRoute
+  '/app/journey': typeof AppJourneyRoute
+  '/app/payment': typeof AppPaymentRoute
   '/app/prices': typeof AppPricesRoute
   '/app/queue': typeof AppQueueRoute
   '/app/token': typeof AppTokenRoute
@@ -102,6 +118,8 @@ export interface FileRoutesById {
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
   '/app/checkin': typeof AppCheckinRoute
+  '/app/journey': typeof AppJourneyRoute
+  '/app/payment': typeof AppPaymentRoute
   '/app/prices': typeof AppPricesRoute
   '/app/queue': typeof AppQueueRoute
   '/app/token': typeof AppTokenRoute
@@ -116,6 +134,8 @@ export interface FileRouteTypes {
     | '/app/alert'
     | '/app/booking'
     | '/app/checkin'
+    | '/app/journey'
+    | '/app/payment'
     | '/app/prices'
     | '/app/queue'
     | '/app/token'
@@ -127,6 +147,8 @@ export interface FileRouteTypes {
     | '/app/alert'
     | '/app/booking'
     | '/app/checkin'
+    | '/app/journey'
+    | '/app/payment'
     | '/app/prices'
     | '/app/queue'
     | '/app/token'
@@ -139,6 +161,8 @@ export interface FileRouteTypes {
     | '/app/alert'
     | '/app/booking'
     | '/app/checkin'
+    | '/app/journey'
+    | '/app/payment'
     | '/app/prices'
     | '/app/queue'
     | '/app/token'
@@ -202,6 +226,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCheckinRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/journey': {
+      id: '/app/journey'
+      path: '/journey'
+      fullPath: '/app/journey'
+      preLoaderRoute: typeof AppJourneyRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/payment': {
+      id: '/app/payment'
+      path: '/payment'
+      fullPath: '/app/payment'
+      preLoaderRoute: typeof AppPaymentRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/prices': {
       id: '/app/prices'
       path: '/prices'
@@ -230,6 +268,8 @@ interface AppRouteChildren {
   AppAlertRoute: typeof AppAlertRoute
   AppBookingRoute: typeof AppBookingRoute
   AppCheckinRoute: typeof AppCheckinRoute
+  AppJourneyRoute: typeof AppJourneyRoute
+  AppPaymentRoute: typeof AppPaymentRoute
   AppPricesRoute: typeof AppPricesRoute
   AppQueueRoute: typeof AppQueueRoute
   AppTokenRoute: typeof AppTokenRoute
@@ -240,6 +280,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppAlertRoute: AppAlertRoute,
   AppBookingRoute: AppBookingRoute,
   AppCheckinRoute: AppCheckinRoute,
+  AppJourneyRoute: AppJourneyRoute,
+  AppPaymentRoute: AppPaymentRoute,
   AppPricesRoute: AppPricesRoute,
   AppQueueRoute: AppQueueRoute,
   AppTokenRoute: AppTokenRoute,
