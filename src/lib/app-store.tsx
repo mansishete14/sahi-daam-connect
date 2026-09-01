@@ -120,7 +120,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   const position = Math.max(booking.token - serving, 0);
   const waitMin = Math.max(position * 6 - 2, 0);
-  const centre = CENTRES.find((c) => c.id === booking.centreId) ?? CENTRES[0];
+  const centre = CENTRES.find((c) => c.id === booking.centreId) ?? CENTRES[0]!;
 
   const login = useCallback((mobile: string) => {
     setProfile((p) => ({ ...p, mobile }));

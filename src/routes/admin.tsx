@@ -94,7 +94,10 @@ function AdminDashboard() {
 
   const callNext = () => {
     const next = rows.find((r) => r.token > serving && r.status !== "Skipped");
-    if (!next) return toast.error("No farmers left in the queue");
+    if (!next) {
+      toast.error("No farmers left in the queue");
+      return;
+    }
     setRows((rs) =>
       rs.map((r) =>
         r.token === serving

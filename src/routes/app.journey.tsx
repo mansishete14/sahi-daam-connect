@@ -70,7 +70,7 @@ function JourneyPage() {
         </div>
         <Progress value={pct} className="mt-3 h-3 rounded-full" />
         <p className="mt-2 text-xs text-muted-foreground">
-          Currently at: <span className="font-bold text-foreground">{STEPS[Math.min(stage, STEPS.length - 1)].label}</span>
+          Currently at: <span className="font-bold text-foreground">{STEPS[Math.min(stage, STEPS.length - 1)]!.label}</span>
         </p>
       </section>
 

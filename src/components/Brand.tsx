@@ -24,7 +24,7 @@ export function Brand({
 }) {
   return (
     <div className={cn("flex min-w-0 items-center gap-3", className)}>
-      <BrandMark className={size === "lg" ? "size-14 rounded-3xl" : undefined} />
+      <BrandMark className={size === "lg" ? "size-14 rounded-3xl" : ""} />
       <div className="min-w-0">
         <p
           className={cn(

@@ -32,7 +32,7 @@ function ProfilePage() {
   const { t, lang } = useI18n();
   const { profile, logout, online, toggleOnline } = useStore();
   const navigate = useNavigate();
-  const centre = CENTRES.find((c) => c.id === profile.centreId) ?? CENTRES[0];
+  const centre = CENTRES.find((c) => c.id === profile.centreId) ?? CENTRES[0]!;
 
   return (
     <div className="space-y-5">

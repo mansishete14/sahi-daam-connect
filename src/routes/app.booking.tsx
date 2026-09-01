@@ -41,13 +41,14 @@ function BookingPage() {
   const [qty, setQty] = useState(String(booking.quantity));
   const [vehicle, setVehicle] = useState(booking.vehicle);
   const [centreId, setCentreId] = useState(booking.centreId);
-  const [slot, setSlot] = useState(SLOTS[1].time);
+  const [slot, setSlot] = useState(SLOTS[1]!.time);
 
-  const recommended = SLOTS[1];
+  const recommended = SLOTS[1]!;
   const centre = CENTRES.find((c) => c.id === centreId)!;
 
   const confirm = () => {
     const chosen = SLOTS.find((s) => s.time === slot) ?? recommended;
+    if (!chosen) return;
     setBooking({
       token: 47,
       crop,
