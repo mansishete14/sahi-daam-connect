@@ -15,11 +15,13 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAlertRouteImport } from './routes/app.alert'
 import { Route as AppBookingRouteImport } from './routes/app.booking'
+import { Route as AppCentresRouteImport } from './routes/app.centres'
 import { Route as AppCheckinRouteImport } from './routes/app.checkin'
 import { Route as AppJourneyRouteImport } from './routes/app.journey'
 import { Route as AppPaymentRouteImport } from './routes/app.payment'
 import { Route as AppPricesRouteImport } from './routes/app.prices'
 import { Route as AppQueueRouteImport } from './routes/app.queue'
+import { Route as AppRerouteRouteImport } from './routes/app.reroute'
 import { Route as AppTokenRouteImport } from './routes/app.token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +54,11 @@ const AppBookingRoute = AppBookingRouteImport.update({
   path: '/booking',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCentresRoute = AppCentresRouteImport.update({
+  id: '/centres',
+  path: '/centres',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCheckinRoute = AppCheckinRouteImport.update({
   id: '/checkin',
   path: '/checkin',
@@ -77,6 +84,11 @@ const AppQueueRoute = AppQueueRouteImport.update({
   path: '/queue',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRerouteRoute = AppRerouteRouteImport.update({
+  id: '/reroute',
+  path: '/reroute',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTokenRoute = AppTokenRouteImport.update({
   id: '/token',
   path: '/token',
@@ -89,11 +101,13 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
+  '/app/centres': typeof AppCentresRoute
   '/app/checkin': typeof AppCheckinRoute
   '/app/journey': typeof AppJourneyRoute
   '/app/payment': typeof AppPaymentRoute
   '/app/prices': typeof AppPricesRoute
   '/app/queue': typeof AppQueueRoute
+  '/app/reroute': typeof AppRerouteRoute
   '/app/token': typeof AppTokenRoute
   '/app/': typeof AppIndexRoute
 }
@@ -102,11 +116,13 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
+  '/app/centres': typeof AppCentresRoute
   '/app/checkin': typeof AppCheckinRoute
   '/app/journey': typeof AppJourneyRoute
   '/app/payment': typeof AppPaymentRoute
   '/app/prices': typeof AppPricesRoute
   '/app/queue': typeof AppQueueRoute
+  '/app/reroute': typeof AppRerouteRoute
   '/app/token': typeof AppTokenRoute
   '/app': typeof AppIndexRoute
 }
@@ -117,11 +133,13 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
+  '/app/centres': typeof AppCentresRoute
   '/app/checkin': typeof AppCheckinRoute
   '/app/journey': typeof AppJourneyRoute
   '/app/payment': typeof AppPaymentRoute
   '/app/prices': typeof AppPricesRoute
   '/app/queue': typeof AppQueueRoute
+  '/app/reroute': typeof AppRerouteRoute
   '/app/token': typeof AppTokenRoute
   '/app/': typeof AppIndexRoute
 }
@@ -133,11 +151,13 @@ export interface FileRouteTypes {
     | '/register'
     | '/app/alert'
     | '/app/booking'
+    | '/app/centres'
     | '/app/checkin'
     | '/app/journey'
     | '/app/payment'
     | '/app/prices'
     | '/app/queue'
+    | '/app/reroute'
     | '/app/token'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
@@ -146,11 +166,13 @@ export interface FileRouteTypes {
     | '/register'
     | '/app/alert'
     | '/app/booking'
+    | '/app/centres'
     | '/app/checkin'
     | '/app/journey'
     | '/app/payment'
     | '/app/prices'
     | '/app/queue'
+    | '/app/reroute'
     | '/app/token'
     | '/app'
   id:
@@ -160,11 +182,13 @@ export interface FileRouteTypes {
     | '/register'
     | '/app/alert'
     | '/app/booking'
+    | '/app/centres'
     | '/app/checkin'
     | '/app/journey'
     | '/app/payment'
     | '/app/prices'
     | '/app/queue'
+    | '/app/reroute'
     | '/app/token'
     | '/app/'
   fileRoutesById: FileRoutesById
@@ -219,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBookingRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/centres': {
+      id: '/app/centres'
+      path: '/centres'
+      fullPath: '/app/centres'
+      preLoaderRoute: typeof AppCentresRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/checkin': {
       id: '/app/checkin'
       path: '/checkin'
@@ -254,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppQueueRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/reroute': {
+      id: '/app/reroute'
+      path: '/reroute'
+      fullPath: '/app/reroute'
+      preLoaderRoute: typeof AppRerouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/token': {
       id: '/app/token'
       path: '/token'
@@ -267,11 +305,13 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppAlertRoute: typeof AppAlertRoute
   AppBookingRoute: typeof AppBookingRoute
+  AppCentresRoute: typeof AppCentresRoute
   AppCheckinRoute: typeof AppCheckinRoute
   AppJourneyRoute: typeof AppJourneyRoute
   AppPaymentRoute: typeof AppPaymentRoute
   AppPricesRoute: typeof AppPricesRoute
   AppQueueRoute: typeof AppQueueRoute
+  AppRerouteRoute: typeof AppRerouteRoute
   AppTokenRoute: typeof AppTokenRoute
   AppIndexRoute: typeof AppIndexRoute
 }
@@ -279,11 +319,13 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAlertRoute: AppAlertRoute,
   AppBookingRoute: AppBookingRoute,
+  AppCentresRoute: AppCentresRoute,
   AppCheckinRoute: AppCheckinRoute,
   AppJourneyRoute: AppJourneyRoute,
   AppPaymentRoute: AppPaymentRoute,
   AppPricesRoute: AppPricesRoute,
   AppQueueRoute: AppQueueRoute,
+  AppRerouteRoute: AppRerouteRoute,
   AppTokenRoute: AppTokenRoute,
   AppIndexRoute: AppIndexRoute,
 }
