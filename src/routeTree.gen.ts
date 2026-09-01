@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppBookingRouteImport } from './routes/app.booking'
+import { Route as AppTokenRouteImport } from './routes/app.token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,16 +36,30 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppBookingRoute = AppBookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTokenRoute = AppTokenRouteImport.update({
+  id: '/token',
+  path: '/token',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/register': typeof RegisterRoute
+  '/app/booking': typeof AppBookingRoute
+  '/app/token': typeof AppTokenRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/register': typeof RegisterRoute
+  '/app/booking': typeof AppBookingRoute
+  '/app/token': typeof AppTokenRoute
   '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -51,14 +67,24 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/register': typeof RegisterRoute
+  '/app/booking': typeof AppBookingRoute
+  '/app/token': typeof AppTokenRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/register' | '/app/'
+  fullPaths:
+    '/' | '/app' | '/register' | '/app/booking' | '/app/token' | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/register' | '/app'
-  id: '__root__' | '/' | '/app' | '/register' | '/app/'
+  to: '/' | '/register' | '/app/booking' | '/app/token' | '/app'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/register'
+    | '/app/booking'
+    | '/app/token'
+    | '/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -97,14 +123,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/booking': {
+      id: '/app/booking'
+      path: '/booking'
+      fullPath: '/app/booking'
+      preLoaderRoute: typeof AppBookingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/token': {
+      id: '/app/token'
+      path: '/token'
+      fullPath: '/app/token'
+      preLoaderRoute: typeof AppTokenRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppBookingRoute: typeof AppBookingRoute
+  AppTokenRoute: typeof AppTokenRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppBookingRoute: AppBookingRoute,
+  AppTokenRoute: AppTokenRoute,
   AppIndexRoute: AppIndexRoute,
 }
 
