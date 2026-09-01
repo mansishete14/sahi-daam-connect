@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAlertRouteImport } from './routes/app.alert'
 import { Route as AppBookingRouteImport } from './routes/app.booking'
+import { Route as AppQueueRouteImport } from './routes/app.queue'
 import { Route as AppTokenRouteImport } from './routes/app.token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -36,9 +38,19 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAlertRoute = AppAlertRouteImport.update({
+  id: '/alert',
+  path: '/alert',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppBookingRoute = AppBookingRouteImport.update({
   id: '/booking',
   path: '/booking',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQueueRoute = AppQueueRouteImport.update({
+  id: '/queue',
+  path: '/queue',
   getParentRoute: () => AppRoute,
 } as any)
 const AppTokenRoute = AppTokenRouteImport.update({
@@ -51,14 +63,18 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/register': typeof RegisterRoute
+  '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
+  '/app/queue': typeof AppQueueRoute
   '/app/token': typeof AppTokenRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/register': typeof RegisterRoute
+  '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
+  '/app/queue': typeof AppQueueRoute
   '/app/token': typeof AppTokenRoute
   '/app': typeof AppIndexRoute
 }
@@ -67,22 +83,40 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/register': typeof RegisterRoute
+  '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
+  '/app/queue': typeof AppQueueRoute
   '/app/token': typeof AppTokenRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/app' | '/register' | '/app/booking' | '/app/token' | '/app/'
+    | '/'
+    | '/app'
+    | '/register'
+    | '/app/alert'
+    | '/app/booking'
+    | '/app/queue'
+    | '/app/token'
+    | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/register' | '/app/booking' | '/app/token' | '/app'
+  to:
+    | '/'
+    | '/register'
+    | '/app/alert'
+    | '/app/booking'
+    | '/app/queue'
+    | '/app/token'
+    | '/app'
   id:
     | '__root__'
     | '/'
     | '/app'
     | '/register'
+    | '/app/alert'
     | '/app/booking'
+    | '/app/queue'
     | '/app/token'
     | '/app/'
   fileRoutesById: FileRoutesById
@@ -123,11 +157,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/alert': {
+      id: '/app/alert'
+      path: '/alert'
+      fullPath: '/app/alert'
+      preLoaderRoute: typeof AppAlertRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/booking': {
       id: '/app/booking'
       path: '/booking'
       fullPath: '/app/booking'
       preLoaderRoute: typeof AppBookingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/queue': {
+      id: '/app/queue'
+      path: '/queue'
+      fullPath: '/app/queue'
+      preLoaderRoute: typeof AppQueueRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/token': {
@@ -141,13 +189,17 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppAlertRoute: typeof AppAlertRoute
   AppBookingRoute: typeof AppBookingRoute
+  AppQueueRoute: typeof AppQueueRoute
   AppTokenRoute: typeof AppTokenRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAlertRoute: AppAlertRoute,
   AppBookingRoute: AppBookingRoute,
+  AppQueueRoute: AppQueueRoute,
   AppTokenRoute: AppTokenRoute,
   AppIndexRoute: AppIndexRoute,
 }
