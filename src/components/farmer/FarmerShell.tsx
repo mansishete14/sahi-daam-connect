@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/app", labelKey: "nav.home", icon: Home, exact: true },
-  { to: "/app/booking", labelKey: "nav.booking", icon: CalendarPlus },
-  { to: "/app/queue", labelKey: "nav.queue", icon: Users },
-  { to: "/app/prices", labelKey: "nav.prices", icon: IndianRupee },
-  { to: "/app/profile", labelKey: "nav.profile", icon: User },
+  { to: "/app/booking", labelKey: "nav.booking", icon: CalendarPlus, exact: false },
+  { to: "/app/queue", labelKey: "nav.queue", icon: Users, exact: false },
+  { to: "/app/prices", labelKey: "nav.prices", icon: IndianRupee, exact: false },
+  { to: "/app/profile", labelKey: "nav.profile", icon: User, exact: false },
 ] as const;
 
 export function FarmerShell({ children }: { children: ReactNode }) {
