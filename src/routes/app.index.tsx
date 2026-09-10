@@ -7,6 +7,7 @@ import {
   IndianRupee,
   MapPin,
   Navigation,
+  Phone,
   Route as RouteIcon,
   ShoppingBasket,
   Sprout,
