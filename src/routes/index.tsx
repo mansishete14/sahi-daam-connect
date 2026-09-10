@@ -179,11 +179,39 @@ function LoginPage() {
           ))}
         </div>
 
+        <div className="mt-7 space-y-3">
+          <Button
+            asChild
+            size="lg"
+            className="h-16 w-full rounded-2xl bg-warning text-base font-bold text-warning-foreground hover:bg-warning/90"
+          >
+            <Link to="/helpline">
+              <Phone className="size-6" /> 📞 शेतकरी हेल्पलाइन / Farmer Helpline
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="h-14 w-full rounded-2xl text-base font-bold"
+          >
+            <Link to="/ivr">☎️ बटण फोन? IVR कॉल सेवा</Link>
+          </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            स्मार्टफोन नसला तरी बुकिंग होते — टोकन एकाच रांगेत.
+          </p>
+        </div>
+
         <div className="mt-8">
           <p className="text-center text-xs font-bold uppercase tracking-wide text-muted-foreground">
-            Prototype dashboards
+            Staff &amp; dashboards
           </p>
           <div className="mt-3 grid grid-cols-2 gap-3">
+            <Button asChild variant="secondary" className="h-12 rounded-2xl font-semibold">
+              <Link to="/portal">
+                <ShieldCheck className="size-4" /> Admin Portal
+              </Link>
+            </Button>
             <Button asChild variant="secondary" className="h-12 rounded-2xl font-semibold">
               <Link to="/admin">
                 <Building2 className="size-4" /> Centre Admin
@@ -192,6 +220,11 @@ function LoginPage() {
             <Button asChild variant="secondary" className="h-12 rounded-2xl font-semibold">
               <Link to="/gov">
                 <BarChart3 className="size-4" /> District
+              </Link>
+            </Button>
+            <Button asChild variant="secondary" className="h-12 rounded-2xl font-semibold">
+              <Link to="/auth">
+                <ShieldCheck className="size-4" /> Staff Login
               </Link>
             </Button>
           </div>

@@ -159,6 +159,22 @@ function FarmerHome() {
       </section>
 
       <Link
+        to="/helpline"
+        className="flex items-center gap-3 rounded-3xl border border-warning/40 bg-warning/20 p-4"
+      >
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-warning text-warning-foreground">
+          <Phone className="size-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-bold">📞 शेतकरी हेल्पलाइन</span>
+          <span className="block truncate text-xs text-muted-foreground">
+            स्मार्टफोन नसलेल्या शेतकऱ्यासाठी ऑपरेटर बुकिंग व IVR
+          </span>
+        </span>
+        <ArrowRight className="size-5 shrink-0 text-muted-foreground" />
+      </Link>
+
+      <Link
         to="/app/reroute"
         className="flex items-center gap-3 rounded-3xl border border-border bg-card p-4"
       >
