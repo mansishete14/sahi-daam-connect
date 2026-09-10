@@ -202,7 +202,7 @@ export const updateBooking = createServerFn({ method: "POST" })
     }
     const { data: row, error } = await context.supabase
       .from("bookings")
-      .update(patch)
+      .update(patch as never)
       .eq("id", data.id)
       .select("*")
       .single();
