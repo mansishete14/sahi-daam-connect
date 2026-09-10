@@ -10,10 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as GovRouteImport } from './routes/gov'
+import { Route as HelplineRouteImport } from './routes/helpline'
+import { Route as IvrRouteImport } from './routes/ivr'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAlertRouteImport } from './routes/app.alert'
 import { Route as AppBookingRouteImport } from './routes/app.booking'
@@ -33,6 +38,10 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -43,15 +52,35 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GovRoute = GovRouteImport.update({
   id: '/gov',
   path: '/gov',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelplineRoute = HelplineRouteImport.update({
+  id: '/helpline',
+  path: '/helpline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IvrRoute = IvrRouteImport.update({
+  id: '/ivr',
+  path: '/ivr',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
@@ -123,8 +152,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/app': typeof AppRouteWithChildren
+  '/auth': typeof AuthRoute
   '/gov': typeof GovRoute
+  '/helpline': typeof HelplineRoute
+  '/ivr': typeof IvrRoute
   '/register': typeof RegisterRoute
+  '/portal': typeof AuthenticatedPortalRoute
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
   '/app/centres': typeof AppCentresRoute
@@ -142,8 +175,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
   '/gov': typeof GovRoute
+  '/helpline': typeof HelplineRoute
+  '/ivr': typeof IvrRoute
   '/register': typeof RegisterRoute
+  '/portal': typeof AuthenticatedPortalRoute
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
   '/app/centres': typeof AppCentresRoute
@@ -161,10 +198,15 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/admin': typeof AdminRoute
   '/app': typeof AppRouteWithChildren
+  '/auth': typeof AuthRoute
   '/gov': typeof GovRoute
+  '/helpline': typeof HelplineRoute
+  '/ivr': typeof IvrRoute
   '/register': typeof RegisterRoute
+  '/_authenticated/portal': typeof AuthenticatedPortalRoute
   '/app/alert': typeof AppAlertRoute
   '/app/booking': typeof AppBookingRoute
   '/app/centres': typeof AppCentresRoute
@@ -185,8 +227,12 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/app'
+    | '/auth'
     | '/gov'
+    | '/helpline'
+    | '/ivr'
     | '/register'
+    | '/portal'
     | '/app/alert'
     | '/app/booking'
     | '/app/centres'
@@ -204,8 +250,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/auth'
     | '/gov'
+    | '/helpline'
+    | '/ivr'
     | '/register'
+    | '/portal'
     | '/app/alert'
     | '/app/booking'
     | '/app/centres'
@@ -222,10 +272,15 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/admin'
     | '/app'
+    | '/auth'
     | '/gov'
+    | '/helpline'
+    | '/ivr'
     | '/register'
+    | '/_authenticated/portal'
     | '/app/alert'
     | '/app/booking'
     | '/app/centres'
@@ -243,9 +298,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AdminRoute: typeof AdminRoute
   AppRoute: typeof AppRouteWithChildren
+  AuthRoute: typeof AuthRoute
   GovRoute: typeof GovRoute
+  HelplineRoute: typeof HelplineRoute
+  IvrRoute: typeof IvrRoute
   RegisterRoute: typeof RegisterRoute
 }
 
@@ -256,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -272,11 +338,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gov': {
       id: '/gov'
       path: '/gov'
       fullPath: '/gov'
       preLoaderRoute: typeof GovRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/helpline': {
+      id: '/helpline'
+      path: '/helpline'
+      fullPath: '/helpline'
+      preLoaderRoute: typeof HelplineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ivr': {
+      id: '/ivr'
+      path: '/ivr'
+      fullPath: '/ivr'
+      preLoaderRoute: typeof IvrRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -285,6 +372,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/portal': {
+      id: '/_authenticated/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof AuthenticatedPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/app/': {
       id: '/app/'
@@ -380,6 +474,17 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPortalRoute: AuthenticatedPortalRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 interface AppRouteChildren {
   AppAlertRoute: typeof AppAlertRoute
   AppBookingRoute: typeof AppBookingRoute
@@ -416,9 +521,13 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AdminRoute: AdminRoute,
   AppRoute: AppRouteWithChildren,
+  AuthRoute: AuthRoute,
   GovRoute: GovRoute,
+  HelplineRoute: HelplineRoute,
+  IvrRoute: IvrRoute,
   RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
